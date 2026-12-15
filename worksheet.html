@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한자 쓰기 연습장 (A4 프린트 & PDF) - 한자야 놀자!</title>
+<meta name="description" content="A4 용지 1장에 4글자씩 인쇄하여 정통 해서체 손글씨로 직접 따라쓰고 받아쓰기하는 한자 워크시트입니다.">
+<link rel="canonical" href="https://hanja.chatgpts.kr/worksheet.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=LXGW+WenKai+TC:wght@400;700&family=Ma+Shan+Zheng&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<style>
+  /* ============================================================
+     A4 워크시트 인쇄 전용 스타일 (정통 해서체 KaiTi 적용)
+     ============================================================ */
+  :root {
+    --primary-color: #92400e;
+    --border-color: #4b5563;
+    --light-border: #9ca3af;
+    --grid-guide: #d1d5db;
+    --guide-text-color: #9ca3af;
+    --font-kaiti: "LXGW WenKai TC", "Ma Shan Zheng", "Kaiti", "STKaiti", "KaiTi", "DFKai-SB", "BiauKai", "楷体", "楷体_GB2312", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #52525b;
+    font-family: 'Gowun Dodum', sans-serif;
+    color: #111827;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 인쇄 화면 상단 컨트롤 툴바 (화면에서만 노출) */
+  .no-print-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #18181b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .toolbar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-print {
+    background: #f59e0b;
+    color: #111827;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all .15s ease;
+  }
+  .btn-print:hover {
+    background: #fbbf24;
+    transform: translateY(-1px);
+  }
+  .btn-back {
+    background: #3f3f46;
+    color: #fff;
+    border: 1px solid #71717a;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: .9rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-back:hover {
+    background: #52525b;
+  }
+  .select-box {
+    background: #27272a;
+    color: #fff;
+    border: 1px solid #52525b;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: .9rem;
+  }
+
+  /* 워크시트 컨테이너 (화면 중앙 정렬) */
+  .worksheet-container {
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  /* A4 용지 규격 (210mm x 297mm) */
+  .a4-page {
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    padding: 12mm 14mm;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    page-break-after: always;
+  }
+
+  /* 헤더 섹션 */
+  .ws-header {
+    border-bottom: 2px solid #1f2937;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+  .ws-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .ws-main-title {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .ws-meta-box {
+    display: flex;
+    gap: 16px;
+    font-size: .9rem;
+    color: #374151;
+  }
+  .ws-meta-field {
+    border-bottom: 1px solid #4b5563;
+    padding: 0 10px;
+    min-width: 90px;
+    display: inline-block;
+  }
+  .ws-subtitle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  .ws-verse-text {
+    font-family: var(--font-kaiti);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: #92400e;
+    letter-spacing: 5px;
+  }
+  .ws-verse-meaning {
+    font-size: .88rem;
+    color: #78350f;
+    font-weight: 700;
+  }
+
+  /* 본문 4글자 쓰기 행 (Rows) */
+  .ws-body-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    justify-content: space-around;
+  }
+  .ws-char-row {
+    border: 1px solid #374151;
+    border-radius: 4px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fafafa;
+  }
+
+  /* 1열: 대표 한자 & 훈음 정보 */
+  .ws-char-badge {
+    width: 68px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px dashed #9ca3af;
+    padding-right: 6px;
+  }
+  .ws-big-char {
+    font-family: var(--font-kaiti);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #111827;
+  }
+  .ws-char-sound {
+    font-size: .85rem;
+    font-weight: 800;
+    color: #92400e;
+    margin-top: 2px;
+  }
+  .ws-char-strokes {
+    font-size: .7rem;
+    color: #6b7280;
+  }
+
+  /* 쓰기 격자 박스들 */
+  .ws-grids-wrap {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+  }
+  .ws-grid-box {
+    width: 52px;
+    height: 52px;
+    border: 1px solid #4b5563;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+  }
+  /* 미자/십자 점선 격자 보조선 */
+  .ws-grid-box::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed #d1d5db;
+  }
+  .ws-grid-box::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed #d1d5db;
+  }
+  /* 대각선 보조선 */
+  .ws-grid-diag {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ws-grid-diag svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* 따라쓰기 연한 가이드 폰트 (정통 해서체) */
+  .ws-guide-char {
+    font-family: var(--font-kaiti);
+    font-size: 2.35rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    z-index: 2;
+    position: relative;
+    line-height: 1;
+  }
+  .ws-guide-label {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: .55rem;
+    color: #94a3b8;
+    z-index: 3;
+  }
+
+  /* 활용 낱말 쓰기 영역 */
+  .ws-words-col {
+    width: 175px;
+    border-left: 1px dashed #9ca3af;
+    padding-left: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    font-size: .78rem;
+  }
+  .ws-word-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ws-word-hanzi {
+    font-family: var(--font-kaiti);
+    font-weight: 700;
+    color: #1f2937;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+  }
+  .ws-word-desc {
+    font-size: .74rem;
+    color: #4b5563;
+    font-weight: 600;
+  }
+
+  /* 급수 모드 훈음 쓰기 밑줄 */
+  .ws-write-line {
+    display: inline-block;
+    flex: 1;
+    min-width: 60px;
+    border-bottom: 1px solid #9ca3af;
+    height: 14px;
+  }
+
+  /* 고사성어 유래 일화 안내 */
+  .ws-story-note {
+    border: 1px dashed #9ca3af;
+    border-radius: 4px;
+    background: #fffbeb;
+    padding: 6px 10px;
+    font-size: .74rem;
+    line-height: 1.5;
+    color: #374151;
+    margin-top: 6px;
+  }
+
+  /* 하단 받아쓰기 & 퀴즈 영역 */
+  .ws-footer-quiz {
+    border: 1.5px solid #1f2937;
+    border-radius: 4px;
+    padding: 8px 12px;
+    background: #fcfcfc;
+    margin-top: 8px;
+  }
+  .ws-quiz-title {
+    font-size: .85rem;
+    font-weight: 900;
+    color: #92400e;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ws-quiz-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 12px;
+  }
+  .ws-quiz-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .85rem;
+  }
+  .ws-quiz-sound {
+    font-weight: 800;
+    color: #374151;
+  }
+  .ws-quiz-blank {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #111827;
+    position: relative;
+    background: #fff;
+  }
+  .ws-quiz-blank::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed #e5e7eb;
+  }
+  .ws-quiz-blank::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed #e5e7eb;
+  }
+
+  .ws-page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .72rem;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+
+  .ws-print-hint {
+    display: none;
+    color: #e4e4e7;
+    background: #3f3f46;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: .8rem;
+    margin: 10px 14px 0;
+    line-height: 1.5;
+  }
+
+  /* ============================================================
+     기기별 화면 대응 (인쇄물은 항상 A4 규격 유지)
+     - A4 페이지는 210mm 고정이므로 좁은 화면에서는 축소해서 보여줌
+     ============================================================ */
+  @media (max-width: 1024px) {
+    .worksheet-container { padding: 16px 0; gap: 18px; }
+    .a4-page {
+      transform: scale(.82);
+      transform-origin: top center;
+      margin-bottom: -50mm;
+    }
+  }
+  @media (max-width: 820px) {
+    .no-print-toolbar { padding: 10px 14px; gap: 10px; }
+    .toolbar-actions { width: 100%; flex-wrap: wrap; }
+    .toolbar-actions .select-box { flex: 1 1 46%; min-width: 150px; }
+    .btn-print { flex: 1 1 100%; justify-content: center; min-height: 46px; }
+    .a4-page { transform: scale(.62); margin-bottom: -112mm; }
+  }
+  @media (max-width: 480px) {
+    .toolbar-left { width: 100%; justify-content: space-between; }
+    .toolbar-title { font-size: .95rem; }
+    .toolbar-actions .select-box { flex: 1 1 100%; }
+    .a4-page { transform: scale(.44); margin-bottom: -166mm; }
+    .ws-print-hint { display: block; }
+  }
+  /* ============================================================
+     프린터 인쇄 출력 (@media print) 최적화
+     ============================================================ */
+  @media print {
+    body {
+      background: #ffffff;
+    }
+    /* 인쇄물에 광고가 섞이지 않도록 */
+    .adsbygoogle, ins.adsbygoogle, .google-auto-placed,
+    iframe[id^="google_ads"], iframe[name^="google_ads"], #google_esf {
+      display: none !important;
+    }
+    /* 화면 축소 배율은 인쇄 시 원래 A4 크기로 되돌림 */
+    .a4-page {
+      transform: none !important;
+      margin-bottom: 0 !important;
+    }
+    .ws-print-hint { display: none !important; }
+    .no-print-toolbar {
+      display: none !important;
+    }
+    .worksheet-container {
+      padding: 0;
+      gap: 0;
+    }
+    .a4-page {
+      box-shadow: none;
+      width: 100%;
+      height: 100vh;
+      margin: 0;
+      padding: 10mm 12mm;
+      page-break-after: always;
+      break-after: page;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-3321070604000141">
+<script defer src="/js/ad-pilot.js?v=8"></script>
+<link rel="stylesheet" href="/css/ad-pilot.css?v=5">
+  <link rel="stylesheet" href="css/cg-auth.css?v=20260909e">
+</head>
+<body>
+
+<!-- 상단 툴바 (인쇄 시 자동 숨김) -->
+<div class="no-print-toolbar">
+  <div class="toolbar-left">
+    <a href="index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> 돌아가기</a>
+    <div class="toolbar-title"><i class="fa-solid fa-print"></i> 한자 쓰기 연습장 (A4)</div>
+  </div>
+  <div class="toolbar-actions">
+    <select id="mode-selector" class="select-box" aria-label="연습장 종류 선택">
+      <option value="verse">📜 천자문 구절</option>
+      <option value="grade">🏅 급수별 한자 (1급~9급)</option>
+      <option value="idiom">📖 고사성어 100선</option>
+    </select>
+    <select id="verse-selector" class="select-box"></select>
+    <select id="grade-selector" class="select-box" style="display:none;" aria-label="급수 선택"></select>
+    <select id="grade-range" class="select-box" style="display:none;" aria-label="인쇄 분량 선택">
+      <option value="20">앞에서 20자 (5장)</option>
+      <option value="40" selected>앞에서 40자 (10장)</option>
+      <option value="80">앞에서 80자 (20장)</option>
+      <option value="all">이 급수 전체</option>
+    </select>
+    <select id="idiom-selector" class="select-box" style="display:none;" aria-label="고사성어 선택"></select>
+    <select id="idiom-range" class="select-box" style="display:none;" aria-label="성어 인쇄 분량">
+      <option value="5">앞에서 5개 (5장)</option>
+      <option value="10" selected>앞에서 10개 (10장)</option>
+      <option value="20">앞에서 20개 (20장)</option>
+      <option value="all">전체 성어</option>
+    </select>
+    <button class="btn-print" onclick="window.print()"><i class="fa-solid fa-print"></i> A4 인쇄 / PDF 저장</button>
+  </div>
+</div>
+
+<div class="ws-print-hint">📱 휴대폰에서는 A4 용지 비율에 맞춰 축소해 보여줍니다. <strong>인쇄/PDF 저장 시에는 원래 A4 크기</strong>로 출력돼요.</div>
+
+<!-- A4 워크시트 렌더 컨테이너 -->
+<div class="worksheet-container" id="ws-mount"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/hanzi-data.js"></script>
+<script src="js/thousand-data.js"></script>
+<script src="js/grade-data.js"></script>
+<script src="js/idiom-data.js"></script>
+<script src="js/wrong-notes.js"></script>
+<script src="js/worksheet.js"></script>
+<script src="js/cg-auth.js?v=20260909e" data-service="hanja" data-adopt="true"></script>
+<script defer src="js/hanja-recent.js?v=20260909e"></script>
+<script src="js/auth.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

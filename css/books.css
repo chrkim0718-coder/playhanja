@@ -1,0 +1,159 @@
+.books-page {
+  background: #f8f4e9;
+  color: #183830;
+  min-height: 75vh;
+}
+.books-inner {
+  max-width: 1150px;
+  padding-top: clamp(40px, 7vw, 82px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+.books-intro { margin-bottom: 36px; }
+.books-series { color: #3b6254; font-weight: 700; }
+.books-intro h1 {
+  font: 900 clamp(2.1rem, 6vw, 3.7rem)/1.22 var(--font-hanzi);
+  margin: 10px 0 16px;
+}
+.books-intro p:last-child { line-height: 1.7; }
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 34px);
+}
+.book-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #e2dbca;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fffdf7;
+}
+.book-art {
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 36px);
+}
+.book-art-prince { background: #e4ede8; }
+.book-art-oz { background: #eee3ca; }
+.book-art-pinocchio { background: #e4e6d5; }
+.book-art img {
+  display: block;
+  width: min(67%, 200px);
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 9px 22px #1a37332e;
+}
+.book-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: clamp(18px, 4vw, 30px);
+}
+.book-copy h2 { font: 700 clamp(1.45rem, 4vw, 1.9rem)/1.3 var(--font-hanzi); }
+.book-copy p { line-height: 1.55; }
+.book-words { color: #236552; font-weight: 700; }
+.book-details { color: #465b51; font-size: .9rem; }
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 9px;
+}
+.book-actions .btn { min-height: 44px; padding: 8px 12px; font-size: .95rem; }
+.book-view { background: #205b4b; color: #fff; }
+.book-view:hover { background: #16473a; }
+.book-download { color: #16473a; background: #fffdf7; border: 1px solid #6e887a; }
+.book-download:hover { background: #e9f0e9; }
+.book-actions a:focus-visible { outline: 3px solid #205b4b; outline-offset: 3px; }
+@media (min-width: 960px) {
+  .books-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .books-grid { grid-template-columns: minmax(0, 1fr); }
+  .books-intro br { display: none; }
+}
+
+.book-art-happy-prince { background: #e3e8ef; }
+@media (min-width: 1120px) {
+  .books-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) and (max-width: 1119px) {
+  .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Four-book set, displayed separately from individual titles. */
+.book-set {
+  display: grid;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: clamp(26px, 5vw, 45px);
+  padding: clamp(19px, 4vw, 34px);
+  background: #204437;
+  color: #fff9ec;
+  border: 1px solid #183c30;
+  border-radius: 20px;
+}
+.book-set-tag {
+  color: #f4ce8d;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.book-set h2 {
+  margin: 4px 0 10px;
+  font: 900 clamp(1.5rem, 4vw, 2.25rem)/1.33 var(--font-hanzi);
+  word-break: keep-all;
+}
+.book-set-titles {
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.book-set-note {
+  margin-top: 7px;
+  color: #ecf0e6;
+  font-size: .94rem;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.book-set-action {
+  display: grid;
+  gap: 13px;
+  justify-items: start;
+}
+.book-set-covers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 218px);
+  gap: 7px;
+}
+.book-set-covers img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 11 / 16;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.book-set-buy.btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  background: #f9d89e;
+  color: #253e31;
+  text-align: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: .95rem;
+}
+.book-set-buy.btn:hover { background: #ffe9be; }
+.book-set-buy.btn:focus-visible { outline: 3px solid #fff9ec; outline-offset: 4px; }
+@media (min-width: 760px) {
+  .book-set { grid-template-columns: minmax(0, 1fr) minmax(230px, 27%); }
+  .book-set-action { justify-items: center; }
+}
+@media (max-width: 600px) {
+  .book-set-buy.btn { width: 100%; }
+}

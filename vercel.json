@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/((?!ads\\.txt|robots\\.txt|sitemap\\.xml).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "playhanja.vercel.app"
+        }
+      ],
+      "destination": "https://hanja.chatgpts.kr/$1",
+      "permanent": false
+    }
+  ]
+}
+
